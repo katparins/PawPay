@@ -211,7 +211,7 @@ export default function NewBooking() {
                 Care notes <span className="optional-tag">Optional</span>
               </label>
               <textarea id="notes" rows={4} value={notes} maxLength={2000} onChange={(ev) => setNotes(ev.target.value)} style={{ minHeight: 120 }} placeholder="Anything the caregiver should know?" />
-              <span className="hint">Feeding, walks, medication and vet contact. The caregiver sees these first.</span>
+              <span className="hint">Feeding, walks, medication, and vet contact. The caregiver sees these first.</span>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

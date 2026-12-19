@@ -1,4 +1,4 @@
-// Contract instance, reads and event queries.
+// Contract instance, reads, and event queries.
 import { Contract, Interface, JsonRpcProvider } from "ethers";
 import info from "../contract.json";
 

@@ -55,7 +55,7 @@ export function TxModal({ tx, onClose, onRetry }) {
           <Step
             n={1}
             state={s1}
-            label={step === "rejected" ? "Cancelled in wallet" : s1 === "done" ? "Confirmed in wallet" : "Confirm in your wallet"}
+            label={step === "rejected" ? "Canceled in wallet" : s1 === "done" ? "Confirmed in wallet" : "Confirm in your wallet"}
             sub={step === 1 ? `MetaMask: ${tx.label || a.label}` : ""}
           />
           <Step

@@ -7,7 +7,7 @@ export function browserProvider() {
   return new BrowserProvider(window.ethereum, "any", { cacheTimeout: -1 });
 }
 
-/** Accounts already authorised for this site (no popup). */
+/** Accounts already authorized for this site (no popup). */
 export async function getAccounts() {
   if (!hasMetaMask()) return [];
   return window.ethereum.request({ method: "eth_accounts" });

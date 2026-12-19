@@ -194,7 +194,7 @@ export default function TopBar({ viewAs, minimal }) {
       {apiDown && (
         <div className="banner banner-soft" role="alert">
           <span>
-            The off-chain API isn’t running, so caregiver profiles, care notes and dispute notes can’t load. Start it with{" "}
+            The off-chain API isn’t running, so caregiver profiles, care notes, and dispute notes can’t load. Start it with{" "}
             <code>npm run api</code>.
           </span>
         </div>

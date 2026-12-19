@@ -35,12 +35,12 @@ export const ACTIONS = {
     caller: "owner",
     style: "ghost",
     to: "refunded",
-    what: "Booking cancelled",
-    toast: "Booking cancelled. You got your money back",
+    what: "Booking canceled",
+    toast: "Booking canceled. You got your money back",
     money: (b, o) => [out("Escrow", b.amount, o), inn(ownerWord(o), b.amount, o)],
     allowed: (b, c) => {
       if (b.status !== S.Funded) return no("This booking has already moved on.");
-      if (c.now >= b.startTime) return no("The job has started, so it can’t be cancelled.");
+      if (c.now >= b.startTime) return no("The job has started, so it can’t be canceled.");
       return yes();
     },
     confirm: {
@@ -55,8 +55,8 @@ export const ACTIONS = {
     caller: "sitter",
     style: "warn",
     to: "refunded",
-    what: "Caregiver cancelled the job",
-    toast: "Job cancelled. The owner was refunded",
+    what: "Caregiver canceled the job",
+    toast: "Job canceled. The owner was refunded",
     money: (b, o) => [out("Escrow", b.amount, o), inn(ownerWord(o), b.amount, o)],
     allowed: (b) => (b.status === S.Funded ? yes() : no("This booking has already moved on.")),
     confirm: {

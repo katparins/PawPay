@@ -96,7 +96,7 @@ export default function Landing({ choose = false }) {
                   try {
                     await connect();
                   } catch (e) {
-                    setError(e?.code === 4001 ? "Connection request cancelled in MetaMask." : "Couldn’t connect to MetaMask.");
+                    setError(e?.code === 4001 ? "Connection request canceled in MetaMask." : "Couldn’t connect to MetaMask.");
                   } finally {
                     setBusy(false);
                   }

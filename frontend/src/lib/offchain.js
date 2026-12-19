@@ -1,5 +1,5 @@
 // Client for the small off-chain API (server/). Off-chain data: caregiver profiles,
-// care notes, dispute reasons, display names and roles.
+// care notes, dispute reasons, display names, and roles.
 
 const BASE = (import.meta.env.VITE_API_URL || "http://localhost:8787").replace(/\/$/, "");
 
@@ -74,7 +74,7 @@ export const AVATAR_COLORS = {
   gold: ["#F2B94B", "#1C1A1A"],
 };
 
-/** Stable colour for a wallet that has no profile colour. */
+/** Stable color for a wallet that has no profile color. */
 export function colorFor(wallet, preferred) {
   if (preferred && AVATAR_COLORS[preferred]) return AVATAR_COLORS[preferred];
   const keys = Object.keys(AVATAR_COLORS);

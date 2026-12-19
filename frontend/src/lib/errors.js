@@ -10,13 +10,13 @@ const BY_ACTION = {
     default: "Too early: this isn’t allowed yet.",
   },
   TooLate: {
-    cancelBooking: "Too late: the job has already started, so it can’t be cancelled.",
+    cancelBooking: "Too late: the job has already started, so it can’t be canceled.",
     markCompleted: "Too late: the completion window has closed.",
     raiseDispute: "Too late: the review period is over.",
     default: "Too late: the window for this has closed.",
   },
   InvalidInput: {
-    createBooking: "The booking details aren’t valid. Check the start and end times, the price and the caregiver.",
+    createBooking: "The booking details aren’t valid. Check the start and end times, the price, and the caregiver.",
     resolveDispute: "The split must be between 0% and 100%.",
     default: "Invalid input.",
   },
@@ -67,7 +67,7 @@ export function isRejected(err) {
 
 /** { rejected: boolean, message: string } */
 export function friendly(err, fn) {
-  if (isRejected(err)) return { rejected: true, message: "Cancelled in wallet. Nothing was sent and no money moved." };
+  if (isRejected(err)) return { rejected: true, message: "Canceled in wallet. Nothing was sent and no money moved." };
   const name = revertName(err);
   if (name) {
     const per = BY_ACTION[name];

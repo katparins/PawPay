@@ -154,7 +154,7 @@ export default function CaregiverProfile() {
             </div>
             {!f.photo && (
               <div className="field">
-                <span style={{ fontWeight: 700 }}>Avatar colour <span className="optional-tag">Optional</span></span>
+                <span style={{ fontWeight: 700 }}>Avatar color <span className="optional-tag">Optional</span></span>
                 <div style={{ display: "flex", gap: 8 }}>
                   {COLORS.map((c) => (
                     <button
