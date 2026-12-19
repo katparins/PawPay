@@ -1,81 +1,110 @@
 # PawPay
 
-Pay your pet sitter safely. Your money is held by a smart contract, not a company.
+**Kat Wongsrisoontorn**  
+CS-GY 9223 Intro to Blockchain
 
-PawPay is a web app where pet owners book caregivers and pay through an escrow smart contract on the Sepolia testnet. When the owner books, the payment is locked in the contract. It only leaves by the contract's rules:
+## Overview
 
-- the owner confirms the job → the caregiver is paid
-- the owner doesn't respond before the review period ends → the caregiver can claim payment
-- the owner cancels before the start, or the caregiver cancels the job → the owner is refunded
-- the caregiver never marks the job complete → the owner can claim a refund after a grace period
+PawPay is a pet-sitting platform where pet owners book caregivers and pay through an escrow smart contract. When a pet owner books a caregiver, the payment is held by the contract on the Sepolia testnet. The contract releases it only in these cases:
+
+- the pet owner confirms the job → the caregiver is paid
+- the pet owner doesn't respond before the review period ends → the caregiver can claim payment
+- the pet owner cancels before the start, or the caregiver cancels the job → the pet owner is refunded
+- the caregiver never marks the job complete → the pet owner can claim a refund after a grace period
 - either side reports a problem → an arbiter wallet splits the money by percentage
 
-The app shows each flow from both sides, names the contract function behind every step, and shows which wallets are credited or debited.
+The app shows each flow from the pet owner's and the caregiver's side, the contract function called at each step, and which wallets are credited or debited.
 
-## How it's built
+**On-chain:** bookings, payments, booking status, and a record of every action.  
+**Off-chain:** caregiver profiles, care notes, dispute reasons, and display names.
 
+**Contract on Sepolia:** [`0xc9Ab683087642CA404cdfEAc533ae7E85081aA98`](https://sepolia.etherscan.io/address/0xc9Ab683087642CA404cdfEAc533ae7E85081aA98)
+
+## Trust Model
+
+In PawPay, the contract holds each payment and enforces the rules for releasing it:
+
+- **Funds are held by the contract.** Only the pet owner, the caregiver, or the arbiter can trigger a payout, and only when the contract's conditions are met.
+- **Timeouts handle an unresponsive party.** The caregiver can claim payment after the review period, and the pet owner can claim a refund if the job is never marked complete.
+- **Actions are recorded on-chain.** Every booking, payment, and refund emits an event that can be checked on Etherscan.
+
+## Booking Flow
+
+```mermaid
+%%{init: {'themeVariables': {'lineColor': '#3D3530', 'edgeLabelBackground': '#FFFFFF'}}}%%
+flowchart LR
+    Funded([Funded])
+    Completed([Completed])
+    Released([Released])
+    Refunded([Refunded])
+    Disputed([Disputed])
+    Resolved([Resolved])
+    Start(( )) -- createBooking --> Funded
+    Funded -- markCompleted --> Completed
+    Completed -- "confirmAndRelease<br/>claimPayment" --> Released
+    Funded -- "cancelBooking<br/>cancelJob<br/>claimRefund" --> Refunded
+    Funded -- raiseDispute --> Disputed
+    Completed -- raiseDispute --> Disputed
+    Disputed -- resolveDispute --> Resolved
+
+    classDef funded fill:#DCEBFA,stroke:#1F4E79,color:#1F4E79
+    classDef completed fill:#FFE9B8,stroke:#6B4500,color:#6B4500
+    classDef released fill:#CDEFDC,stroke:#14532D,color:#14532D
+    classDef refunded fill:#EFE9E6,stroke:#5A4038,color:#5A4038
+    classDef disputed fill:#FDE0DD,stroke:#9B1C1C,color:#9B1C1C
+    classDef resolved fill:#E9E0FB,stroke:#4F2F99,color:#4F2F99
+    classDef start fill:#3D3530,stroke:#3D3530
+    class Funded funded
+    class Completed completed
+    class Released released
+    class Refunded refunded
+    class Disputed disputed
+    class Resolved resolved
+    class Start start
+    linkStyle default stroke:#3D3530,stroke-width:1.5px
 ```
-contracts/PawPay.sol    escrow contract (Solidity 0.8.24)
-test/PawPay.test.js     contract tests (Hardhat)
-scripts/deploy.js       deploys and writes frontend/src/contract.json
-server/                 small off-chain API (Express, one JSON file)
-frontend/               web app (React, Vite, ethers v6)
-```
 
-## The contract
+## Contract Functions
 
-```
-                 cancelBooking (owner, before start)
-                 cancelJob (caregiver)
-                 claimRefund (owner, after end + grace)
-            ┌──────────────────────────────────────────────► Refunded
-            │
-createBooking ──► Funded ──markCompleted──► Completed ──confirmAndRelease──► Released (Paid)
-                    │                          │        claimPayment (after review)
-                    │ raiseDispute             │ raiseDispute (during review)
-                    ▼                          ▼
-                 Disputed ─────resolveDispute (arbiter)─────► Resolved
-```
+| Function | Called by | When | Funds |
+|---|---|---|---|
+| `createBooking` | Pet owner | Start in the future, end after start | Pet owner → Escrow |
+| `cancelBooking` | Pet owner | Before the start | Escrow → Pet owner |
+| `cancelJob` | Caregiver | Before marking complete | Escrow → Pet owner |
+| `markCompleted` | Caregiver | From the start until end + grace | No change |
+| `confirmAndRelease` | Pet owner | After completion | Escrow → Caregiver |
+| `claimPayment` | Caregiver | After the review period | Escrow → Caregiver |
+| `claimRefund` | Pet owner | After end + grace, never completed | Escrow → Pet owner |
+| `raiseDispute` | Either | After the start or during the review period | Frozen |
+| `resolveDispute` | Arbiter | While disputed | Split between both |
 
-| Function | Who | When | Money |
-| --- | --- | --- | --- |
-| `createBooking(sitter, start, end, petName)` | Owner | start in the future, end after start, neither side is the arbiter | Owner → Escrow |
-| `cancelBooking(id)` | Owner | before the start | Escrow → Owner |
-| `cancelJob(id)` | Caregiver | until marked complete | Escrow → Owner |
-| `markCompleted(id)` | Caregiver | from the start until end + grace | none |
-| `confirmAndRelease(id)` | Owner | after it's marked complete | Escrow → Caregiver |
-| `claimPayment(id)` | Caregiver | after the review period | Escrow → Caregiver |
-| `claimRefund(id)` | Owner | after end + grace, never completed | Escrow → Owner |
-| `raiseDispute(id)` | Owner or caregiver | during the job or the review period | frozen |
-| `resolveDispute(id, sitterShareBps)` | Arbiter | while disputed | split between both |
+## Security
 
-Security: the status is updated before any ETH is sent (checks-effects-interactions), every payout function has a reentrancy guard, ETH is sent with `call` and reverts on failure, and errors are custom errors. The arbiter and the review and grace periods are fixed when the contract is deployed.
+- **No double payouts.** A booking's status is updated before any money is sent, so the same booking can't be paid twice.
+- **Protected payouts.** Every function that sends money is locked while it runs, so another contract can't call back in and drain the escrow.
+- **Safe transfers.** If sending ETH fails, the whole transaction is canceled and no money is lost.
+- **Fixed rules.** The arbiter, review period, and grace period are set when the contract is deployed and can't be changed later.
 
-## Design choices
-
-- **Roles are per booking, not per account.** The contract only knows who the owner and the sitter of each booking are, so one wallet can book a sitter and also work as one. In the app, the wallet menu has one option to switch between your owner side and your caregiver side.
-- **Only money and rules go on-chain.** Bookings, amounts, times, status and events live in the contract. Profiles, care notes, display names and dispute reasons live in a small API, because storing text on-chain costs gas and is public forever.
-- **Privacy on the balance panel.** Each person sees only their own wallet and the escrow for that booking, never the other person's balance. The activity log still shows every money movement.
-- **The arbiter is a single wallet, and only an arbiter.** The contract rejects any booking where the arbiter is the owner or the caregiver, so it can never judge its own case. In the app, the arbiter wallet only sees the Disputes pages. It is still a trusted, centralised role (see Limitations).
-
-## Run it locally
+## Getting Started
 
 Requires Node.js 20+ and MetaMask.
 
 ```bash
+git clone https://github.com/katparins/PawPay.git
+cd PawPay
 npm install
 npm --prefix frontend install
 ```
 
-Then, in four terminals:
+**On Sepolia:** copy `.env.example` to `.env`, fill in `SEPOLIA_RPC_URL`, `PRIVATE_KEY` (deployer), and `ARBITER`, then run:
 
 ```bash
-npm run node
+npm run deploy:sepolia
 ```
 
-```bash
-ARBITER=0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC npm run deploy:local
-```
+**On a local chain:** run `npm run node`, then `npm run deploy:local` in another terminal.
+
+Then start the off-chain API and the web app, each in its own terminal, and open http://localhost:5173:
 
 ```bash
 npm run api
@@ -85,29 +114,15 @@ npm run api
 cd frontend && npm run dev
 ```
 
-Open http://localhost:5173. In MetaMask, add the network **Localhost 8545** (RPC `http://127.0.0.1:8545`, chain ID `31337`) and import Hardhat test accounts with the keys `npm run node` prints: #1 as the owner, #2 as the arbiter, #3 as a caregiver (create its profile with **Become a caregiver**). These keys are public, so only use them locally.
-
-Restarting `npm run node` wipes the chain: deploy again, and in MetaMask use Settings → Advanced → Clear activity tab data.
-
-## Deploy to Sepolia
-
-1. Copy `.env.example` to `.env` and fill in `SEPOLIA_RPC_URL`, `PRIVATE_KEY` (deployer), `ARBITER`, `REVIEW_SECONDS` and `GRACE_SECONDS`. `.env` is git-ignored.
-2. Run `npm run deploy:sepolia`, then restart the web app.
-3. Give each wallet a little Sepolia ETH from a faucet for gas.
-
-The demo uses three Chrome profiles: the owner, the caregiver (Sam Lee in `server/caregivers.seed.json`) and the arbiter.
-
-## Tests
+To run the 31 contract tests:
 
 ```bash
 npm test
 ```
 
-31 tests cover every flow (pay, cancel, cancel job, claim payment, claim refund, dispute and a 70/30 split with exact balances), the time limits, access control on every function, that the arbiter can't take part in a booking, and that no booking can be paid out twice.
-
 ## Limitations
 
-- The arbiter is one trusted wallet. A real system could use decentralised arbitration instead.
-- The off-chain API has no login and is for the demo only.
-- Payments are in ETH, so their value changes. A stablecoin would suit real payments better.
-- A deployed contract can't be edited. Any change means a new deployment, and old bookings stay with the old contract.
+- **One person settles disputes.** The arbiter is a single wallet, so it has to be trusted. Several arbiters voting would make disputes more decentralized.
+- **ETH prices change.** A payment can be worth less by the time it's released. A stablecoin would keep the amount steady.
+- **The contract can't be updated.** Any change needs a new deployment, and old bookings stay with the old contract.
+- **The profile server has no login.** Profiles and notes can be changed by anyone.
