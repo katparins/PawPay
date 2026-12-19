@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { AppProvider, useApp } from "./state/AppContext";
 import { Toast } from "./components/Bits";
 import Landing from "./pages/Landing";
@@ -37,9 +37,20 @@ function RequireWallet({ children }) {
 function RememberView() {
   const { account, me, saveMe } = useApp();
   const loc = useLocation();
+  const nav = useNavigate();
   const timer = useRef(null);
+  const lastAccount = useRef(account);
   useEffect(() => {
-    if (!account || !me) return;
+    // Switched wallets in MetaMask: start over from home, which opens the new
+    // wallet's own last screen, instead of saving the old wallet's page for it.
+    if (account && lastAccount.current && account !== lastAccount.current) {
+      lastAccount.current = account;
+      clearTimeout(timer.current);
+      if (loc.pathname !== "/") nav("/", { replace: true });
+      return;
+    }
+    if (account) lastAccount.current = account;
+    if (!account || !me || me.wallet !== account) return;
     const path = loc.pathname;
     if (path === "/" || path === "/welcome" || me.lastView === path) return;
     clearTimeout(timer.current);

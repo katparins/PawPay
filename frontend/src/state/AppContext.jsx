@@ -179,8 +179,15 @@ export function AppProvider({ children }) {
   }, [loadCaregivers]);
 
   useEffect(() => {
+    // Forget the previous wallet's record straight away, so nothing is saved
+    // under the new wallet using the old wallet's data.
+    setMe(null);
     if (!account) return;
-    api.user(account).then(setMe);
+    let live = true;
+    api.user(account).then((u) => live && setMe({ ...u, wallet: account }));
+    return () => {
+      live = false;
+    };
   }, [account]);
 
   const saveMe = useCallback(
@@ -189,7 +196,7 @@ export function AppProvider({ children }) {
       setMe((m) => ({ ...(m || {}), ...patch }));
       try {
         const saved = await api.saveUser(account, patch);
-        setMe(saved);
+        setMe({ ...saved, wallet: account });
         setUsers((u) => ({ ...u, [account.toLowerCase()]: saved }));
       } catch {
         /* API down: keep local state */
