@@ -102,28 +102,10 @@ npm --prefix frontend install
 
 ### Contract Deployment (Optional)
 
-The app is already connected to an existing Sepolia contract. To deploy your own contract, choose one of the options below.
-
-#### Sepolia Testnet
-
-Copy `.env.example` to `.env`, fill in `SEPOLIA_RPC_URL`, `PRIVATE_KEY` (deployer's private key), and `ARBITER` (arbiter's wallet address), then run:
+The app is already connected to an existing Sepolia contract. To deploy your own contract, copy `.env.example` to `.env`, fill in `SEPOLIA_RPC_URL`, `PRIVATE_KEY` (deployer's private key), and `ARBITER` (arbiter's wallet address), then run:
 
 ```bash
 npm run deploy:sepolia
-```
-
-#### Local Blockchain
-
-Start the local blockchain:
-
-```bash
-npm run node
-```
-
-Deploy the contract in another terminal:
-
-```bash
-npm run deploy:local
 ```
 
 ### Running the Application
@@ -139,7 +121,7 @@ cd frontend
 npm run dev
 ```
 
-Open http://localhost:5173 and connect MetaMask to the appropriate network.
+Open http://localhost:5173 and connect MetaMask to Sepolia.
 
 ### Testing
 
