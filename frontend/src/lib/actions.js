@@ -67,11 +67,11 @@ export const ACTIONS = {
 
   markCompleted: {
     fn: "markCompleted",
-    label: "Mark care completed",
+    label: "Mark job complete",
     caller: "sitter",
     style: "primary",
     to: "completed",
-    what: "Care marked complete",
+    what: "Job marked complete",
     toast: (n) => `Marked complete. ${n.owner} can now review`,
     money: (b, o) => [neu(o?.log ? "No money moved" : "No money moves yet")],
     allowed: (b, c) => {
@@ -363,13 +363,13 @@ export function cardFor(b, c) {
       r.note = `Starts in ${countdown(b.startTime - c.now)}`;
     } else if (st === "progress") {
       r.tab = "active";
-      r.cta = "Mark completed";
+      r.cta = "Mark job complete";
       r.main = true;
       r.note = `Ends in ${countdown(b.endTime - c.now)}`;
     } else if (st === "overdue") {
       r.tab = "active";
       if (c.now < t.graceEnds) {
-        r.cta = "Mark completed";
+        r.cta = "Mark job complete";
         r.main = true;
         r.note = `Overdue · completion window closes in ${countdown(t.graceEnds - c.now)}`;
         r.tone = "urgent";
