@@ -53,7 +53,7 @@ flowchart LR
     classDef refunded fill:#EFE9E6,stroke:#5A4038,color:#5A4038
     classDef disputed fill:#FDE0DD,stroke:#9B1C1C,color:#9B1C1C
     classDef resolved fill:#E9E0FB,stroke:#4F2F99,color:#4F2F99
-    classDef start fill:#3D3530,stroke:#3D3530
+    classDef start fill:#3D3530,stroke:#3D3530,font-size:1px
     class Funded funded
     class Completed completed
     class Released released
