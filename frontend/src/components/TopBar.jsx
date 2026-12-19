@@ -126,7 +126,7 @@ function WalletMenu({ side }) {
           }}
         >
           <span style={{ fontSize: 13, fontWeight: 700, color: "var(--muted-2)", display: "flex", gap: 6, alignItems: "center" }}>
-            My display name <span className="optional-tag">Optional</span>
+            My display name
           </span>
           <div className="wmenu-name-row">
             <input value={name} maxLength={60} placeholder="e.g. Kat W." onChange={(e) => setName(e.target.value)} aria-label="Display name" />
