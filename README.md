@@ -24,10 +24,10 @@ The app shows each flow from both the pet owner's and the caregiver's perspectiv
 
 In PawPay, the smart contract holds each payment and enforces the rules for releasing it:
 
-- **Funds are held by the contract:** Payouts and refunds can only be triggered by the pet owner, caregiver, or arbiter when the contract's conditions are met.
-- **Timeouts handling:** The caregiver can claim payment after the review period, and the pet owner can claim a refund if the job is never marked complete and the grace period has passed.
-- **Actions are recorded on-chain:** All bookings, payments, and refunds are recorded on the blockchain and can be verified on Etherscan.
-- **Dispute resolution requires trust:** Both parties rely on a designated arbiter to determine how funds are distributed when a dispute occurs.
+- **Escrow protection:** Payouts and refunds can only be triggered by the pet owner, caregiver, or arbiter when the contract's conditions are met.
+- **Timeout handling:** The caregiver can claim payment after the review period ends, and the pet owner can claim a refund if the job is never marked complete and the grace period has passed.
+- **On-chain transparency:** All bookings, payments, and refunds are recorded on the blockchain and can be verified on Etherscan.
+- **Dispute resolution:** A designated arbiter determines how funds are distributed when a dispute occurs.
 
 ## Booking Flow
 
