@@ -24,9 +24,9 @@ The app shows each flow from the pet owner's and the caregiver's side, the contr
 
 In PawPay, the contract holds each payment and enforces the rules for releasing it:
 
-- **Funds are held by the contract.** Only the pet owner, the caregiver, or the arbiter can trigger a payout, and only when the contract's conditions are met.
-- **Timeouts handle an unresponsive party.** The caregiver can claim payment after the review period, and the pet owner can claim a refund if the job is never marked complete.
-- **Actions are recorded on-chain.** Every booking, payment, and refund emits an event that can be checked on Etherscan.
+- **Funds are held by the contract:** Only the pet owner, the caregiver, or the arbiter can trigger a payout, and only when the contract's conditions are met.
+- **Timeouts handle an unresponsive party:** The caregiver can claim payment after the review period, and the pet owner can claim a refund if the job is never marked complete.
+- **Actions are recorded on-chain:** Every booking, payment, and refund emits an event that can be checked on Etherscan.
 
 ## Booking Flow
 
@@ -80,10 +80,10 @@ flowchart LR
 
 ## Security
 
-- **No double payouts.** A booking's status is updated before any money is sent, so the same booking can't be paid twice.
-- **Protected payouts.** Every function that sends money is locked while it runs, so another contract can't call back in and drain the escrow.
-- **Safe transfers.** If sending ETH fails, the whole transaction is canceled and no money is lost.
-- **Fixed rules.** The arbiter, review period, and grace period are set when the contract is deployed and can't be changed later.
+- **No double payouts:** A booking's status is updated before any money is sent, so the same booking can't be paid twice.
+- **Protected payouts:** Every function that sends money is locked while it runs, so another contract can't call back in and drain the escrow.
+- **Safe transfers:** If sending ETH fails, the whole transaction is canceled and no money is lost.
+- **Fixed rules:** The arbiter, review period, and grace period are set when the contract is deployed and can't be changed later.
 
 ## Getting Started
 
@@ -122,7 +122,7 @@ npm test
 
 ## Limitations
 
-- **One person settles disputes.** The arbiter is a single wallet, so it has to be trusted. Several arbiters voting would make disputes more decentralized.
-- **ETH prices change.** A payment can be worth less by the time it's released. A stablecoin would keep the amount steady.
-- **The contract can't be updated.** Any change needs a new deployment, and old bookings stay with the old contract.
-- **The profile server has no login.** Profiles and notes can be changed by anyone.
+- **One person settles disputes:** The arbiter is a single wallet, so it has to be trusted. Several arbiters voting would make disputes more decentralized.
+- **ETH prices change:** A payment can be worth less by the time it's released. A stablecoin would keep the amount steady.
+- **The contract can't be updated:** Any change needs a new deployment, and old bookings stay with the old contract.
+- **The profile server has no login:** Profiles and notes can be changed by anyone.
