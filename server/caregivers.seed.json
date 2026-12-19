@@ -1,9 +1,9 @@
 {
-  "_note": "Sam Lee uses the demo caregiver wallet on Sepolia. Ana Ruiz and Jordan Kim are PLACEHOLDER WALLETS (Hardhat local test accounts #4 and #5): replace them with real Sepolia wallets before booking them on Sepolia. After editing this file, delete server/data.json so the API re-seeds from it.",
+  "_note": "Chloe Shih uses the demo caregiver wallet on Sepolia. Nano Sett and Alicia Tian are PLACEHOLDER WALLETS (Hardhat local test accounts #4 and #5): replace them with real Sepolia wallets before booking them on Sepolia. After editing this file, delete server/data.json so the API re-seeds from it.",
   "caregivers": [
     {
       "wallet": "0xAd6164FB129c2031e5758b2bAeffE848Aa797654",
-      "name": "Sam Lee",
+      "name": "Chloe Shih",
       "bio": "Vet tech student. Calm with anxious dogs and happy to give meds.",
       "petTypes": ["Dogs", "Cats"],
       "ratePerVisit": "0.0050",
@@ -12,7 +12,7 @@
     },
     {
       "wallet": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "name": "Ana Ruiz",
+      "name": "Nano Sett",
       "bio": "Cat person with a quiet flat. Sends photo updates every visit.",
       "petTypes": ["Cats"],
       "ratePerVisit": "0.0040",
@@ -21,7 +21,7 @@
     },
     {
       "wallet": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
-      "name": "Jordan Kim",
+      "name": "Alicia Tian",
       "bio": "Long walks and park runs for high-energy dogs.",
       "petTypes": ["Dogs"],
       "ratePerVisit": "0.0060",
