@@ -79,12 +79,9 @@ export default function FindCaregiver() {
         <Link to="/owner" className="back">
           ← My bookings
         </Link>
-        <div className="head-row">
+        <div className="head-row" style={{ marginBottom: 16 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <h1 className="h-page">Find a caregiver</h1>
-            <p style={{ margin: 0, color: "var(--muted)" }}>
-              Job counts and disputes come straight from the blockchain, so no one can fake them.
-            </p>
           </div>
           <div role="group" aria-label="Filter by pet type" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {["All", ...PET_TYPES].map((l) => (

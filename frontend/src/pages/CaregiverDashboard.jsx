@@ -154,7 +154,7 @@ export default function CaregiverDashboard() {
           {loading ? (
             <SkeletonCards count={1} text="Reading your jobs from the blockchain…" />
           ) : list.length === 0 ? (
-            <EmptyState icon="heartFill" tint="#BDEBD3" color="#14532D" title="No jobs yet" text="Owners will find you in the caregiver directory." h={2}>
+            <EmptyState icon="paw" tint="#BDEBD3" color="#14532D" title="No jobs yet" text="Pet owners will find you in the caregiver directory." h={2}>
               <Link to="/caregiver/profile" className="btn btn-ghost">
                 Check my profile
               </Link>
