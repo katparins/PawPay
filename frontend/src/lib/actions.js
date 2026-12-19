@@ -33,7 +33,7 @@ export const ACTIONS = {
     fn: "cancelBooking",
     label: "Cancel booking",
     caller: "owner",
-    style: "ghost",
+    style: "warn",
     to: "refunded",
     what: "Booking canceled",
     toast: "Booking canceled. You got your money back",

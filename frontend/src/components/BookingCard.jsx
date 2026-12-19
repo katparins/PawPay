@@ -2,6 +2,9 @@ import { useNavigate } from "react-router-dom";
 import { fmtRange } from "../lib/format";
 import { Avatar, StatusChip } from "./Bits";
 import Icon from "./Icon";
+import { AVATAR_COLORS } from "../lib/offchain";
+
+const PET_COLORS = Object.keys(AVATAR_COLORS).filter((k) => k !== "gold");
 
 /** card = cardFor(...) result; other = { name, wallet, color, photo } */
 export default function BookingCard({ b, status, card, other, viewer }) {
@@ -23,7 +26,11 @@ export default function BookingCard({ b, status, card, other, viewer }) {
       onClick={go}
       style={{ padding: "20px 24px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18, cursor: "pointer", boxShadow: outline }}
     >
-      <Avatar name={other.name} wallet={other.wallet} color={other.color} photo={other.photo} size={56} />
+      {viewer === "sitter" ? (
+        <Avatar name={b.petName} color={PET_COLORS[Number(b.id) % PET_COLORS.length]} size={56} />
+      ) : (
+        <Avatar name={other.name} wallet={other.wallet} color={other.color} photo={other.photo} size={56} />
+      )}
       <div style={{ flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 4 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
           <h3 style={{ fontSize: 24 }}>{b.petName}</h3>
