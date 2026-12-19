@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# PawPay
+artifacts/
+cache/
+typechain-types/
+server/data.json
