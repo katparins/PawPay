@@ -1,7 +1,7 @@
 require("@nomicfoundation/hardhat-toolbox");
 require("dotenv").config();
 
-const { SEPOLIA_RPC_URL, PRIVATE_KEY } = process.env;
+const { SEPOLIA_RPC_URL, PRIVATE_KEY, ETHERSCAN_API_KEY } = process.env;
 
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
@@ -22,4 +22,6 @@ module.exports = {
         }
       : {}),
   },
+  etherscan: { apiKey: ETHERSCAN_API_KEY || "" },
+  sourcify: { enabled: false },
 };
