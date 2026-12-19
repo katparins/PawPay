@@ -81,7 +81,7 @@ flowchart LR
 
 ## Security
 
-- **No double payouts:** A booking's status is updated before any funds are transferred, preventing the same booking from being paid twice.
+- **No duplicate payments:** A booking's status is updated before any funds are transferred, preventing the same booking from being paid twice.
 - **Protected payouts:** Functions that transfer funds are locked during execution to prevent them from being called again before they finish.
 - **Access control:** Only authorized parties can perform specific actions based on their roles as the pet owner, caregiver, or arbiter.
 - **Safe transfers:** If an ETH transfer fails, all changes are reversed and the funds remain in escrow.
