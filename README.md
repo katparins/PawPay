@@ -3,6 +3,8 @@
 **Kat Wongsrisoontorn**  
 CS-GY 9223 Intro to Blockchain
 
+**Demo video:** [Watch on YouTube](https://youtu.be/pVv1bn_xWbg)
+
 ## Overview
 
 PawPay is a pet-sitting platform where pet owners book caregivers and pay through an escrow smart contract. When a pet owner books a caregiver, the payment is held by the contract on the Sepolia testnet. The contract releases the funds under the following conditions:
