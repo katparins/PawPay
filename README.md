@@ -139,3 +139,17 @@ npm test
 - **ETH price volatility:** A payment may increase or decrease in value before it is released. Using a stablecoin could help maintain a more consistent payment value.
 - **Non-upgradeable contract:** Any changes require a new deployment, while existing bookings remain in the original contract.
 - **Lack of authentication:** The off-chain API does not require authentication, so anyone with access to the API can modify profiles and care notes.
+
+## References
+
+- [Solidity Documentation](https://docs.soliditylang.org/)
+- [Solidity Security Considerations](https://docs.soliditylang.org/en/latest/security-considerations.html)
+- [Ethereum Developer Documentation](https://ethereum.org/en/developers/docs/)
+- [OpenZeppelin ReentrancyGuard](https://docs.openzeppelin.com/contracts/5.x/api/utils#ReentrancyGuard)
+- [Hardhat Documentation](https://hardhat.org/docs)
+- [Ethers.js v6 Documentation](https://docs.ethers.org/v6/)
+- [MetaMask Documentation](https://docs.metamask.io/)
+- [Sepolia Etherscan](https://sepolia.etherscan.io/)
+- [React Documentation](https://react.dev/)
+- [Vite Documentation](https://vite.dev/)
+- [Express Documentation](https://expressjs.com/)
